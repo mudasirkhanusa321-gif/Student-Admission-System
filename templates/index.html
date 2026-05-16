@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admission Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="card shadow p-4 mx-auto" style="max-width: 650px;">
+            <h3 class="text-center text-success mb-4">Student Admission System (SQL Server)</h3>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="/apply" method="POST">
+                <div class="mb-3"><label>Full Name</label><input type="text" name="name" class="form-control" required></div>
+                <div class="row mb-3">
+                    <div class="col"><label>Email</label><input type="email" name="email" class="form-control" required></div>
+                    <div class="col"><label>Phone</label><input type="text" name="phone" class="form-control"></div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col"><label>CNIC</label><input type="text" name="cnic" class="form-control" required></div>
+                    <div class="col"><label>Date of Birth</label><input type="date" name="dob" class="form-control" required></div>
+                </div>
+                <div class="mb-3">
+                    <label>Gender</label>
+                    <select name="gender" class="form-select"><option>Male</option><option>Female</option></select>
+                </div>
+                <div class="mb-3">
+                    <label>Select Degree Program</label>
+                    <select name="program" class="form-select">
+                        <option>BS Artificial Intelligence</option>
+                        <option>BS Computer Science</option>
+                        <option>BS Software Engineering</option>
+                    </select>
+                </div>
+                <div class="row mb-4">
+                    <div class="col"><label>Matric Marks</label><input type="number" name="matric" class="form-control" required></div>
+                    <div class="col"><label>Inter Marks</label><input type="number" name="inter" class="form-control" required></div>
+                </div>
+                <button type="submit" class="btn btn-success w-100">Submit My Application</button>
+            </form>
+            <div class="text-center mt-3">
+                <a href="/admin" class="btn btn-link">View Admin Dashboard</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
